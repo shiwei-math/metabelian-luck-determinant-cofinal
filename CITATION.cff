@@ -8,6 +8,10 @@ authors:
     affiliation: "Nanjing Tech University, Nanjing 211816, China"
     email: zabc@njtech.edu.cn
     orcid: "https://orcid.org/0009-0001-2523-700X"
+version: "1.0.0"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25395539"
+repository-code: "https://github.com/shiwei-math/metabelian-luck-determinant-cofinal"
 license: MIT
 keywords:
   - Fuglede-Kadison determinant
@@ -27,4 +31,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0001-2523-700X"
   year: 2026
   month: 12
-  notes: "Preprint, December 19, 2026."
+  doi: "10.5281/zenodo.25395539"
+  notes: "Preprint, December 19, 2026. Archived at Zenodo (https://doi.org/10.5281/zenodo.25395539)."
