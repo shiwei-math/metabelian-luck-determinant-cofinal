@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results or the verification code."
+title: "Arbitrary closed cluster sets for log determinants on cofinal chains in Baumslag's metabelian group"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Shiwei
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+license: MIT
+keywords:
+  - Fuglede-Kadison determinant
+  - cofinal chains
+  - metabelian groups
+  - Novikov-Shubin invariants
+  - periodic points
+  - homology growth
+preferred-citation:
+  type: unpublished
+  title: "Arbitrary closed cluster sets for log determinants on cofinal chains in Baumslag's metabelian group"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 19, 2026."

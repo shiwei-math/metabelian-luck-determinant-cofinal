@@ -1,0 +1,1368 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Arbitrary closed cluster sets for log determinants
+ on cofinal chains in Baumslag's metabelian group},
+ pdfauthor={Shiwei Chen},pdfsubject={Determinant approximation}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\clust}{Clust}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\string:#1}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+
+\title[Log determinants on cofinal chains]
+ {Arbitrary closed cluster sets for log determinants on cofinal chains
+ in Baumslag's metabelian group}
+\author{Shiwei Chen}
+\address{Nanjing Tech University, Nanjing 211816, China}
+\email{zabc@njtech.edu.cn}
+\thanks{ORCID \href{https://orcid.org/0009-0001-2523-700X}{0009-0001-2523-700X}}
+\date{December 19, 2026}
+\subjclass[2020]{58J52, 20F16, 37B40, 55N10}
+\keywords{Fuglede--Kadison determinant, cofinal chains, metabelian groups,
+ Novikov--Shubin invariants, periodic points, homology growth}
+
+\begin{abstract}
+After any prescribed finite quotient of Baumslag's metabelian group,
+every nonempty closed subset of \([0,\log 2]\) occurs as the exact
+cluster set of normalized log determinants along a cofinal normal chain
+refining that quotient. The element is always \(A=1-2t(1-a)\).
+Here \(G=\Z[X,X^{-1},(1+X)^{-1}]_{\rm add}\rtimes\Z^2\), the two
+generators act by \(X\) and \(1+X\), respectively, \(t\) is the first
+generator and \(a\) is the additive element \(1\). This group is finitely
+presented, torsion-free and residually finite. The operator is injective,
+has log Fuglede--Kadison determinant \(\log 2\) and a positive
+Novikov--Shubin invariant, and is nonsingular on every finite quotient.
+The same freedom holds for periodic-point growth of one principal action
+and for fourth homology torsion of covers of one closed orientable
+PL \(12\)-manifold. For the Heisenberg example of Kammeyer, which
+disproves approximation along residual chains, the cofinal net converges.
+We prove this by estimating the determinant defect for arbitrary finite
+Heisenberg quotients and two integral Laurent polynomials of unequal
+Mahler measure.
+\end{abstract}
+
+\maketitle
+
+\section{The finite constraints}
+
+Let \(G\) be a finitely generated residually finite group. A descending
+chain of finite-index normal subgroups \(K_i\) is \emph{residual} if
+\(\bigcap_i K_i=\{1\}\). It is \emph{cofinal} if for every finite-index
+normal subgroup \(L\) one has \(K_i\subseteq L\) for all sufficiently
+large \(i\). Equivalently, every finite quotient of \(G\) eventually
+factors through the quotients in the chain. Taking normal cores shows
+that one may allow arbitrary finite-index \(L\) in this definition.
+Cofinality implies residuality. The converse fails already for the
+subgroups \(3^i\Z\) of \(\Z\).
+
+For \(A\in\Z G\) and a finite quotient \(F\) write \(A_F\) for the
+regular matrix of its image. When this matrix is nonsingular put
+\[
+             m_F(A)=\frac{1}{|F|}\log|\det A_F|.
+\]
+Write \(m_G(A)=\log\det_{\N(G)}A\) for the infinite logarithm in
+the injective case. We use natural logarithms and denote the set of
+subsequential limits of a sequence by \(\clust\).
+
+\begin{mainthm}\label{thm:A}
+Set
+\[
+ R=\Z[X,X^{-1},(1+X)^{-1}],\qquad
+ G=R_{\rm add}\rtimes\langle t,s\rangle,\qquad
+ A=1-2t(1-a).
+\]
+Here \(\langle t,s\rangle=\Z^2\), conjugation by \(t,s\) on \(R\)
+is multiplication by \(X,1+X\), respectively, and \(a\) corresponds
+to \(1\in R\). For every finite-index normal \(K\lhd G\) and every
+nonempty closed \(E\subseteq[0,\log 2]\), there is a strictly descending
+cofinal chain \(K\supsetneq K_1\supsetneq K_2\supsetneq\cdots\) of
+finite-index normal subgroups of \(G\) with
+\begin{equation}\label{eq:cluster}
+             \clust_{i\to\infty} m_{G/K_i}(A)=E .
+\end{equation}
+These are all possible cluster sets, even allowing residual chains.
+
+The group is finitely presented, torsion-free, residually finite and
+metabelian. The matrix \(A_F\) is invertible over \(\Q\) for every
+finite quotient \(F\). On \(\ell^2(G)\) the operator is injective and
+\[
+ m_G(A)=\log 2,\qquad
+ \mu_A([0,\eps])\le \frac{\rho_*}{1-\rho_*}\eps^{1/4},
+ \qquad \rho_*=\frac{4}{3\sqrt 2}<1 ,
+\]
+where \(\mu_A\) is the trace distribution of \(|A|\).
+\end{mainthm}
+
+In particular \(E=\{0\}\) loses the entire \emph{logarithmic}
+determinant. The normalized determinants then tend to \(1\).
+For \(A^*A\) all logarithms double, giving the interval
+\([0,2\log 2]\) for a positive operator.
+
+\subsection{What cofinality changes}
+L\"uck asked about determinant approximation in
+\cite[Question~13.52]{LuckBook}. See also
+\cite[Conjecture~3.15]{LuckSurvey} and
+\cite[Conjecture~7.3]{KKL} for the rational matrix formulation.
+In 2026 Kammeyer gave the first counterexample for ordinary residual chains
+\cite[Theorem~2]{Kam}. On the integral Heisenberg group with standard
+generators \(x_0,x_1\), his element \(1-2x_0+2x_1\) has infinite
+determinant \(2\), and the normalized determinants along the congruence
+chain of levels \(3^i\) have limsup at most \(5^{1/3}\).
+Its reductions are nonsingular \cite[Proposition~9]{Kam}, as is
+also immediate modulo \(2\).
+The chain cannot refine a nontrivial quotient of order \(2\).
+
+The main step in Theorem~\ref{thm:A} is density after an arbitrary
+finite quotient has been prescribed. Given that quotient, we can make
+\(m_F(A)\) as close as desired to any one point of the interval in
+arbitrarily large refinements \(F\). This leaves room to impose every
+finite constraint successively. In the Heisenberg case
+Theorem~\ref{thm:D} will instead imply that a single sufficiently
+strong finite constraint forces \emph{all} refinements to be close to
+the infinite value.
+
+Both examples are compatible with the determinant lower bound of Elek
+and Szab\'o for sofic groups \cite[Theorem~5]{ES}, which applies in
+particular to amenable groups. Kernel approximation is also consistent
+with the examples since all these kernels vanish. Weak convergence of
+singular distributions leaves the integral of the unbounded logarithm
+undetermined. Kammeyer explains the uniform integrability obstruction
+in \cite[\S4]{Kam}. Even the power bound in Theorem~\ref{thm:A}
+concerns only the infinite operator. A common positive power bound
+for all the finite distributions would force uniform integrability
+at zero by integration of the tail.
+
+\subsection{The mechanism}
+In the subgroup \(\Z\wr\Z\) generated by \(a,t\), Fourier transform
+turns \(A\) into a difference operator with independent weights
+\(2(1-Z_i)\), where the \(Z_i\) are uniform on the circle. In our
+finite quotients the shift closes up after \(\ell\) steps. A single
+phase equal to \(1\) makes the whole cyclic determinant equal to \(1\).
+The chance of avoiding all such phases will tend to \(e^{-\lambda}\)
+when \(\ell/M\to\lambda\), where \(M\) is the phase denominator.
+The key is to obtain this law conditionally on the part of the
+character needed to retain the prescribed quotient. On the remaining
+cycles we must also control cancellation inside a logarithm.
+
+There is a related periodic calculation in Sihan Chen
+\cite[Theorem~1.1 and Proposition~2.1]{Chen}. There the elements vary,
+their infinite determinants approach \(1\) from above, and the
+periodic lamp action retains an infinite cyclic direction. Integrating
+over that direction introduces a Haar phase at the end of a period.
+Here the element stays fixed and the shift has finite order. Its
+return phase in the construction of Theorem~\ref{thm:A} is exactly \(1\).
+
+\section{The infinite operator}\label{sec:infinite}
+
+\subsection{The group}
+Baumslag's group has presentation
+\begin{equation}\label{eq:pres}
+ \langle a,t,s\mid [t,s]=1,\ [a,tat^{-1}]=1,
+                   sas^{-1}=a(tat^{-1})\rangle .
+\end{equation}
+See Kassabov and Riley \cite[\S1]{KR}, with the stable letters
+inverted to match the conjugation convention. To identify this
+presentation with our \(G\), write \(a_j=t^jat^{-j}\) in the presented
+group. Neighbors commute. If commutation holds at distances up to
+\(j\ge1\), conjugating \([a_0,a_j]=1\) by \(s\) gives
+\[
+ a_0a_1a_ja_{j+1}=a_ja_{j+1}a_0a_1.
+\]
+All the required commutations except that of \(a_0,a_{j+1}\) are
+known, so cancellation and translation give the induction step.
+Thus \(B=\langle a_j:j\in\Z\rangle\) is abelian. Its image in \(R\)
+is freely generated over \(\Z\) by the monomials \(X^j\), so the map
+is injective on \(B\). Since \(sBs^{-1}\subseteq B\), the increasing
+union of \(s^{-i}Bs^i\), \(i\ge0\), is normal and maps isomorphically
+onto \(R_{\rm add}\). Killing it leaves freely commuting \(t,s\).
+This proves \eqref{eq:pres} and identifies
+\(\langle a,t\rangle=B\rtimes\langle t\rangle\) with \(\Z\wr\Z\).
+
+The abelian base and quotient give metabelianity and amenability.
+Indeed \(sbs^{-1}b^{-1}\) corresponds to \(Xb\) in additive notation,
+so the derived subgroup is the entire base.
+Both base and quotient are torsion-free, so \(G\) is torsion-free.
+The affine maps
+\[
+                 u\longmapsto X^i(1+X)^j u+b,\qquad b\in R,
+\]
+represent \(G\) faithfully over \(\Q(X)\), since the valuations at
+\(0,-1\) recover \(i,j\). For a nonidentity affine matrix, clear
+denominators in a nonzero entry of its difference from the identity.
+Reduce at a prime for which the numerator remains a nonzero polynomial
+and specialize in a finite extension field away from its roots and
+\(0,-1\). This separates the element in a finite group.
+
+\subsection{Trace and Fourier conventions}
+For left convolution by \(D\) on a discrete group \(\Gamma\), let
+\[
+  \int f(r)\dd\mu_D(r)
+     =\langle f(|D|)\delta_1,\delta_1\rangle,\qquad
+  |D|=(D^*D)^{1/2}.
+\]
+When \(D\) is injective, \(m_\Gamma(D)=\int\log r\dd\mu_D(r)\).
+In the possibly singular case put
+\(m_\Gamma^+(D)=\int_{(0,\infty)}\log r\dd\mu_D(r)\).
+For a finite group the latter is the log of the product of positive
+singular values divided by the group order, with the empty product
+equal to \(1\). Passing from a subgroup containing the support to
+the ambient group preserves the law, by decomposition into right
+cosets. For our real scalars, inversion of group elements conjugates
+right multiplication to left multiplication by the adjoint. The two
+absolute values have the same law by traciality.
+
+Consider an abelian base \(B\) and an infinite cyclic shift \(t\).
+Write elements as \(t^ib\) and Fourier transform in \(b\). A base
+element \(b'\) acts at \(i\) by \(\chi(t^{-i}b't^i)\) and \(t\) shifts
+\(i\) to \(i+1\). Thus \(Q-tP\), for \(P,Q\in\C B\), has columns
+\begin{equation}\label{eq:bidiag}
+                     Q_i e_i-P_i e_{i+1},
+\end{equation}
+with evaluations at the indicated translates of the Haar character
+\(\chi\). The trace of a word in the operator and its adjoint is
+the expected diagonal entry at \(0\), by character orthogonality.
+The same expectation holds at every site by invariance of Haar measure.
+
+Restrict the inputs to \(0,\ldots,N-1\) and use as outputs the same
+interval, its translate by one, or the full range \(0,\ldots,N\).
+The expected empirical singular law, counting the \(N\) eigenvalues
+of the input Gram matrix by their square roots, converges weakly to
+the infinite law in all three cases. Indeed each fixed Gram moment
+agrees away from a bounded number of boundary sites, and polynomial
+approximation applies on a common compact interval.
+
+\subsection{An offset section}
+For \(A\), restriction to \(\langle a,t\rangle\) gives \(Q_i=1\)
+and \(P_i=w_i=2(1-Z_i)\) with independent Haar phases \(Z_i\).
+Independence follows from the free basis \((a_{-i})_{i\in\Z}\)
+of \(B\). Put
+\[
+ Y=\log|2(1-Z)|,\quad m=\E Y=\log 2,\quad
+ \rho(u)=\E e^{-uY}\quad(0\le u<1),
+\]
+where \(Z\) has Haar law on the unit circle \(\T\). Jensen's formula
+gives the mean. Deninger's formula \cite[Theorem~6]{Den} already
+gives the infinite determinant, since the shift is ergodic and the
+bounded weight is nonzero almost surely. We also need a tail bound.
+
+\begin{lemma}\label{lem:moment}
+If \(0<u<1\) and \(\rho(u)<1\), then
+\[
+             \int r^{-u}\dd\mu_A(r)\le\frac{\rho(u)}{1-\rho(u)}.
+\]
+Moreover \(A\) is injective and \(m_G(A)=\log 2\).
+\end{lemma}
+
+\begin{proof}
+Use output sites \(1,\ldots,N\). The square matrix \(D_N\) has
+diagonal \(-w_i\) and superdiagonal \(1\), so almost surely
+\[
+      |(D_N^{-1})_{jk}|=\prod_{i=j}^k |w_i|^{-1}
+              \quad(j\le k),\qquad (D_N^{-1})_{jk}=0\quad(j>k).
+\]
+For any matrix \(C\), concavity of \(x^{u/2}\) applied to the
+diagonal of \(C^*C\) in its spectral decomposition gives
+\[
+ \Tr |C|^u\le\sum_k\Big(\sum_j |C_{jk}|^2\Big)^{u/2}
+                \le\sum_{j,k}|C_{jk}|^u .
+\]
+With \(C=D_N^{-1}\), independence bounds the expected normalized
+trace by \(\sum_{h\ge1}\rho(u)^h\). These singular values are the
+reciprocals of those of \(D_N\). Truncate \(r^{-u}\) from above,
+pass to the weak limit and then remove the truncation. This proves
+the bound. For \(x\in[-1/2,1/2]\) we have
+\(|1-e^{2\pi i x}|\ge4|x|\), whence
+\[
+       \rho(1/4)\le 2\int_0^{1/2}(8x)^{-1/4}\dd x
+                        =\frac4{3\sqrt2}<1 .
+\]
+The kernel projection therefore has trace zero and vanishes by
+faithfulness. Markov's inequality gives the asserted power bound.
+Since \(\sup_{0<r<\eps}r^u|\log r|\to0\), the same moment estimate
+allows passage to the limit in the logarithm. Triangularity gives
+\(N^{-1}\E\log|\det D_N|=\E Y\) for every \(N\).
+\end{proof}
+
+\subsection{The exponent}
+We record the exact power on the infinite side. With the singular-value
+convention the Novikov--Shubin invariant is the lower limit of
+\(\log\mu_A((0,\eps])/\log\eps\), with value infinity for a gap.
+For the historical positivity and rationality question see
+L\"uck \cite[Conjecture~2.82]{LuckBook}. Irrational lamplighter
+examples are due to Grabowski \cite[Theorem~7]{GrIrr}. Zero exponents
+are known from Grabowski \cite[Theorem~2]{Gr} and the logarithmic
+spectral laws of Kotowski and Vir\'ag
+\cite[Theorems~3.10 and 4.2]{KV}.
+
+The moment equation below has precedents in random hopping models.
+The self-adjoint matrix with off-diagonal entries \(A,A^*\) has
+absolute law \(\mu_A\) under normalized matrix trace. On the line
+a diagonal unitary removes the phases, leaving alternating edge
+weights \(1,|w_i|\). Dorsch and Schulz-Baldes
+\cite[Theorem~1]{DSB} use a moment root for a power estimate.
+De Moor, Sadel and Schulz-Baldes \cite[Theorem~1]{DMS} give an exact
+off-critical exponent. Their bounded-log hypothesis
+\cite[p.~10]{DMS} would exclude the present \(Y\), which is unbounded
+below.
+
+\begin{proposition}\label{prop:kappa}
+There is a unique \(\kappa\in(0,1)\) with \(\rho(\kappa)=1\), and
+\[
+       \lim_{\eps\downarrow0}
+       \frac{\log\mu_A((0,\eps])}{\log\eps}=\kappa .
+\]
+\end{proposition}
+
+\begin{proof}
+Strict convexity, \(\rho(0)=1\), \(\rho'(0)=-m<0\), and divergence at
+\(1\) by the linear zero of the weight give existence and uniqueness.
+Lemma~\ref{lem:moment} gives the lower bound on the exponent for
+every \(0<u<\kappa\).
+
+Under the probability measure tilted by \(e^{-\kappa Y}\), the mean
+of \(Y\) is \(-b=-\rho'(\kappa)<0\). Both laws have finite variance
+since \(\kappa<1\). Fix \(\eta>0\) and take consecutive strings of
+\(\ceil{(1+2\eta)L/m}\) and \(\ceil{(1+2\eta)L/b}\) weights.
+Write \(S_1,S_2\) for the two log sums. Under the original law on
+the first string and the tilted law on the second, the event
+\[
+ S_1>(1+\eta)L,\qquad -(1+3\eta)L\le S_2\le-(1+\eta)L
+\]
+has probability tending to \(1\) by the law of large numbers. Returning
+to the original law multiplies the density by \(e^{\kappa S_2}\).
+Thus its original probability is at least
+\(\tfrac12 e^{-\kappa(1+3\eta)L}\) for large \(L\).
+
+Use one input site per weight. Start a vector at \(1\), propagate by
+\(v_{i+1}=w_i v_i\) across all but the last edge and extend by zero.
+The junction value has modulus \(e^{S_1}\). The two residual entries
+have moduli \(1,e^{S_1+S_2}\), so the relative residual norm is
+at most \(\sqrt2 e^{-(1+\eta)L}<e^{-L}\). Pack a long section with
+these intervals separated by one unused site. Vectors from successful
+intervals have disjoint supports, as do their images. Apply min--max
+to their span, take expectations and let the section length tend to
+infinity for fixed \(L\). Weak convergence on the closed interval
+\([0,e^{-L}]\) gives
+\[
+        \mu_A([0,e^{-L}])
+          \ge c_\eta L^{-1}e^{-\kappa(1+3\eta)L}.
+\]
+Letting \(L\to\infty\) and then \(\eta\downarrow0\) proves the
+opposite bound.
+\end{proof}
+
+\section{Refining an arbitrary finite quotient}\label{sec:refine}
+
+In any finite quotient \(F\), the regular matrix \(A_F\) is the
+identity modulo \(2\). Thus its determinant is an odd integer.
+This proves invertibility over \(\Q\), and gives \(m_F(A)\ge0\).
+
+\begin{proposition}\label{prop:refine}
+Fix a surjection \(\pi:G\to J\) to a finite group. For every
+\(\lambda\in[0,\infty]\) there are finite quotients \(F\) of
+arbitrarily large order through which \(\pi\) factors, with
+\[
+                   m_F(A)\longrightarrow e^{-\lambda}\log 2 .
+\]
+Here \(e^{-\infty}=0\). The approximating quotients for a fixed
+\(\lambda\) need not themselves form a chain.
+\end{proposition}
+
+\subsection{Building the quotient}
+Put \(m_0=\ord\pi(a)\), \(n_0=\ord\pi(t)\), and fix an odd prime
+\(p\nmid m_0\). Choose positive integers \(M,N\) with
+\[
+       m_0\mid M,\qquad p\nmid M,\qquad n_0\mid N,\qquad M\ge2 .
+\]
+Let \(C_j\) denote a cyclic group of order \(j\). Set
+\begin{equation}\label{eq:finite}
+ \ell=pN,\qquad U=R/(M,X^\ell-1),\qquad
+ F=U_{\rm add}\rtimes(C_\ell\times C_v),
+\end{equation}
+where \(v\) is any common multiple of \(\ord\pi(s)\) and the order
+of multiplication by \(1+X\) on \(U\). The ring \(U\) is finite.
+Indeed it is obtained by inverting \(1+X\) in the finite ring
+\((\Z/M)[X]/(X^\ell-1)\), where already \(X^\ell=1\).
+In a finite ring two positive powers of any element agree, so its
+inverse after localization is a nonnegative power.
+
+The actions by \(X,1+X\) give a surjection \(G\to F\). The additive
+image of \(R\) in \(J\) is generated by conjugates of \(\pi(a)\),
+so is killed by \(M\). Conjugation by \(\pi(t)^\ell\) is trivial.
+It follows that the base map kills \(MR+(X^\ell-1)R\).
+Consequently
+\[
+    (\bar b,i,j)\longmapsto \pi(b)\pi(t)^i\pi(s)^j
+\]
+is a well-defined surjective homomorphism \(F\to J\).
+This argument allows arbitrary relations among the images of the
+base and the two shifts in \(J\).
+
+Write \(C(X)=1 + X^N + \cdots + X^{(p-1)N}\). We have
+\begin{equation}\label{eq:crt}
+ U\simeq U_0\times U_1,\qquad
+ U_0=R/(M,X^N-1),\qquad U_1=(\Z/M)[X]/(C(X)).
+\end{equation}
+Indeed \(C(X)\equiv p\bmod (X^N-1)\), a unit modulo \(M\), giving
+comaximality. In the second factor, \(C(0)=1\) and \(C(-1)\) equals
+\(1\) or \(p\) according as \(N\) is odd or even. Thus both \(X\)
+and \(1+X\) are units there. This proves \eqref{eq:crt} for composite
+\(M\) as well, even when \(p\mid N\).
+
+\subsection{Cyclic determinants and the probability of a zero weight}
+The element is supported in \(U_{\rm add}\rtimes C_\ell\).
+The full regular matrix repeats the subgroup matrix \(v\) times.
+In the subgroup use the coordinates \(t^i b\), \(0\le i<\ell\),
+and Fourier transform in \(b\in U\). There is one block of length
+\(\ell\) for each character \(\chi\), even when its orbit is shorter.
+As \(t^\ell=1\), expansion along the diagonal and the cyclic shift
+gives
+\begin{equation}\label{eq:block}
+ D_\chi=1-\prod_{i=0}^{\ell-1}2(1-\chi(X^i)),\qquad
+ m_F(A)=\frac{1}{\ell}\E_\chi\log|D_\chi|.
+\end{equation}
+The actual order of traversal is immaterial to the product. We call
+a phase \(1\) a \emph{hit}. On a hit \(D_\chi=1\), so its log
+contribution vanishes. All blocks are nonsingular.
+
+Choose \(\chi\) uniformly and condition on its component on \(U_0\).
+Write \(\chi(X^{j+kN})=\exp(2\pi i x_{jk}/M)\) for \(0\le j<N\)
+and \(0\le k<p\). The \(U_0\)-component contributes the same
+exponent \(c_j\) in each entry of row \(j\). Since \(C(X)\) is
+monic of degree \((p-1)N\), the first \((p-1)N\) monomials give a
+free basis of \(U_1\) over \(\Z/M\). The last \(N\) entries follow
+from the relations \(X^j C(X)=0\). Thus, conditionally, the rows
+are independent and each row is uniform subject to
+\begin{equation}\label{eq:rows}
+                     \sum_{k=0}^{p-1} x_{jk}=p c_j\pmod M.
+\end{equation}
+Any \(p-1\) entries in a row are independent uniform residues.
+In particular all pairs are independent since \(p\ge3\).
+
+Let \(\mathcal S\) denote the event of no hit. In each row the
+probability of a hit lies between \(p/M-\binom p2/M^2\) and \(p/M\)
+by the first two inclusion-exclusion bounds. More precisely the number
+of rows without a hit for \(c_j=c\) is
+\begin{equation}\label{eq:count}
+      \frac{(M-1)^p+(-1)^p(M\mathbf 1_{\{c=0\}}-1)}{M}.
+\end{equation}
+Indeed insert the character sum for the constraint \eqref{eq:rows}.
+Every nontrivial character sums to \(-1\) over nonzero residues,
+and \(pc=0\) exactly when \(c=0\). For fixed \(p\) and large \(M\),
+multiplication over rows now gives, uniformly in the first character,
+\[
+ \log\Pr(\mathcal S\mid\chi|_{U_0})
+                =-\frac{\ell}{M}+O_p\left(\frac{\ell}{M^2}\right).
+\]
+Hence if \(M,N\to\infty\) and \(\ell/M\to\lambda\), then
+\(\Pr(\mathcal S)\to e^{-\lambda}\), including both endpoints.
+
+\begin{example}\label{ex:48}
+For \(M=4,N=1,p=3\), the first factor vanishes since \(1+X=2\)
+there before localization. Of the \(16\) rows with sum zero,
+exactly \(6\) survive, the permutations of \((1,1,2)\) and
+\((3,3,2)\). Writing \(\mathrm i^2=-1\), their determinants are
+\(1\pm32\mathrm i\), each three times. The subgroup of order \(48\)
+has determinant \(1025^3\). On the second factor \(1+X=-X^2\)
+has order \(6\), so \(v=6\) gives an ambient quotient of order
+\(288\) with determinant \(1025^{18}\). In particular there need
+not be an integral inverse.
+\end{example}
+
+\subsection{Controlling the logarithm on surviving cycles}
+For a uniform \(M\)-th root \(Z\) put \(Y_M=\log|2(1-Z)|\) when
+\(Z\ne1\), and \(Y_M=0\) otherwise. The product of \(1-Z\) over
+the nonidentity roots is \(M\), by differentiating \(X^M-1\) at
+\(1\). Therefore
+\[
+  \E Y_M=(1-1/M)\log 2+\frac{\log M}{M}\longrightarrow m,\qquad
+  |Y_M|\le C\log(2M).
+\]
+The bound follows from the spacing of the roots. Let \(S\) be the
+sum of these variables over all entries. Condition only on the
+\(U_0\)-character, before testing survival. The \(N\) independent row
+sums have mean \(p\E Y_M\) and range at most \(2Cp\log(2M)\).
+Consequently
+\begin{equation}\label{eq:concentrate}
+ \Pr\left(\left|S/\ell-\E Y_M\right|>\delta
+               \,\middle|\,\chi|_{U_0}\right)
+          \le 2\exp\left(-\frac{c\delta^2 N}{\log^2(2M)}\right).
+\end{equation}
+Indeed the second derivative of the log moment generating function
+of a variable of range \(D\) is a tilted variance, at most \(D^2/4\).
+After centering, the moment generating function is bounded by
+\(\exp(u^2D^2/8)\) at \(u\). Multiplication and the exponential
+Markov inequality, optimized over \(u\) for the two signs, give
+\eqref{eq:concentrate}.
+
+Choose \(M=m_0(1+pj)\) as \(j\to\infty\). Round \(N\) up to a
+multiple of \(n_0\) from
+\[
+ \begin{cases}
+    M^{3/4}, &\lambda=0,\\
+    \lambda M/p,&0<\lambda<\infty,\\
+    M^{3/2},&\lambda=\infty.
+ \end{cases}
+\]
+These choices give \(\ell/M\to\lambda\). With
+\(\delta=1/\log(2M)\), the exceptional probability in
+\eqref{eq:concentrate} is \(o(1/M)\).
+On \(\mathcal S\) outside the exceptional event, the product in
+\eqref{eq:block} has modulus \(e^S\), with \(S/\ell=m+o(1)\)
+uniformly. Thus \(\log|D_\chi|=S + O(e^{-m\ell/2})\) there.
+
+A bound from below is still needed on the exceptional event.
+Each \(D_\chi\) is a nonzero algebraic integer in
+\(\Q(e^{2\pi i/M})\), and every conjugate has modulus at most
+\(1+4^\ell\le5^\ell\). The absolute norm is a positive integer,
+so
+\begin{equation}\label{eq:norm}
+    1\le |D_\chi|5^{\ell(\varphi(M)-1)},\qquad
+    \frac{|\log|D_\chi||}{\ell}\le M\log 5 .
+\end{equation}
+Individual blocks can have negative log. For instance take
+\(M=32,N=2,p=3\), trivial first character, and exponents
+\((2,-2,2,-2,-4,4)\) in monomial order. Both row sums vanish.
+Pairing conjugate phases gives
+\[
+ D_\chi=1-x^2y,\qquad
+ x=4(2-\sqrt{2+\sqrt2}),\qquad y=4(2-\sqrt2).
+\]
+Squaring gives \(60/100<x<61/100\) and \(23/10<y<24/10\), whence
+\(1/10<D_\chi<1/5\).
+
+\begin{proof}[Proof of Proposition~\ref{prop:refine}]
+By \eqref{eq:norm} the exceptional cycles contribute \(o(1)\) in
+absolute mean after normalization. Cycles with a hit contribute zero.
+On the remaining cycles the normalized log is uniformly \(m+o(1)\).
+Their probability tends to \(e^{-\lambda}\), and \(|F|\ge\ell\to\infty\).
+\end{proof}
+
+\subsection{From density to cofinal chains}
+\begin{proof}[Proof of Theorem~\ref{thm:A}, conclusion]
+Enumerate the normal subgroups of finite index as
+\((L_i)_{i\ge1}\).
+This is possible since a finitely generated group has only finitely
+many actions on a fixed finite set. Concatenate finite \(1/h\)-nets
+in the compact set \(E\), for \(h=1,2,\ldots\), into a sequence
+\((u_i)\) with cluster set \(E\). Start with \(K_0=K\).
+At step \(i\) prescribe the diagonal image
+\[
+                 J=G/(K_{i-1}\cap L_i).
+\]
+Apply Proposition~\ref{prop:refine} with
+\(\lambda=-\log(u_i/m)\) if \(u_i>0\) and \(\lambda=\infty\)
+otherwise. Choose a refinement of order greater than \(|J|\) for
+which \(|m_{G/K_i}(A)-u_i|<1/i\), where \(K_i\) is its kernel.
+If desired one can also make all values distinct by first choosing
+a small open subinterval within the tolerance, avoiding the finite
+list of previous values, and approximating its midpoint.
+The prime \(p\) and approximation threshold may change at every step.
+The chain is strictly descending, is cofinal by construction, and
+satisfies \eqref{eq:cluster}.
+
+Conversely, along any residual chain the traces of all fixed words
+eventually agree with their infinite traces. This gives weak
+convergence of the singular laws on \([0,5]\). For fixed \(L>0\),
+replacing \(\log r\) by \(\log\max(r,e^{-L})\) increases each finite
+logarithm and permits passage to the limit. Letting \(L\to\infty\)
+gives \(\limsup_i m_{G/K_i}(A)\le\log 2\). The lower bound is zero
+by integrality. Boundedness gives a nonempty closed cluster set.
+\end{proof}
+
+\section{Periodic points and fourth homology}\label{sec:apps}
+
+The same finite cokernel gives both applications. In each statement
+one may prescribe a finite quotient before choosing the chain.
+
+\begin{maincor}\label{cor:action}
+The principal action of \(G\) on the compact abelian group
+\[
+                         X_A=\widehat{\Z G/\Z G A}
+\]
+is nonexpansive and has topological entropy \(\log 2\). The group
+\(X_A\) is connected.
+All the groups \(\Fix_L(X_A)\) for finite-index normal \(L\) are finite.
+For every \(K,E\) as in Theorem~\ref{thm:A} there is a cofinal chain
+refining \(K\) such that
+\[
+       \clust_{i\to\infty}
+       \frac{\log|\Fix_{K_i}(X_A)|}{[G:K_i]}=E .
+\]
+In particular the normalized log counts can converge to zero.
+\end{maincor}
+
+\begin{proof}
+The group is countable discrete amenable, and the square integral
+operator \(A\) is injective. The entropy identity is therefore
+Li and Thom's theorem \cite[Theorem~1.2]{LT}. The fixed group is
+dual to the \(L\)-coinvariants of \(\Z G/\Z G A\). Right exactness
+of coinvariants identifies these with the cokernel of
+\[
+       \Z[G/L]\longrightarrow\Z[G/L],\qquad f\longmapsto f A_{G/L},
+\]
+where on the right we use the image in the group ring. The order
+is \(|\det A_{G/L}|\) by the integral index formula and the regular
+conventions of Section~\ref{sec:infinite}. The claim follows from
+\eqref{eq:cluster}.
+
+For each prime \(q\), right multiplication by \(A\) in
+\((\Z/q)[G]\) is injective. Grade by the homomorphism to \(\Z\)
+sending \(t\) to \(1\) and \(s,R\) to \(0\). The lowest degree of
+any nonzero multiplier survives in the product, since the two
+other terms raise degree by one. Thus \(qf=hA\) over \(\Z G\)
+implies \(q\mid h\) coefficientwise and then \(f\in\Z G A\).
+The discrete module is torsion-free, so its dual is connected.
+Proposition~\ref{prop:kappa} shows that \(A\) is not bounded below,
+ruling out an inverse in \(\ell^1(G)\). Nonexpansiveness follows
+from Deninger and Schmidt \cite[Theorem~1.1]{DS}.
+\end{proof}
+
+The \(\ell^1\)-unit assumption enters the periodic approximation
+results of Deninger and Schmidt \cite[Theorems~5.7 and 6.1]{DS}
+and Bowen's nonamenable result \cite[Theorem~1.3]{Bowen}.
+Hayes \cite[Theorem~1.1(ii)]{Hayes} identifies sofic entropy with
+the log determinant in the square injective case. That equality
+does not identify the entropy with the growth of exact fixed groups
+along a specified chain.
+
+\begin{maincor}\label{cor:manifold}
+There is a closed connected orientable PL manifold \(M^{12}\) with
+\(\pi_1 M=G\) such that, after prescribing any finite normal cover,
+every nonempty closed \(E\subseteq[0,\log 2]\) occurs as
+\[
+       \clust_{i\to\infty}
+       \frac{\log|\Tor H_4(M_i;\Z)|}{[M_i:M]}=E
+\]
+for a cofinal tower of connected finite normal covers refining that
+cover. Here \([M_i:M]\) denotes the number of sheets.
+In fact \(H_4(M_i;\Z)\) is finite at every level.
+\end{maincor}
+
+\begin{proof}
+Let \(W\) be the presentation complex of \eqref{eq:pres}. In
+\(W\vee S^4\), let \(\sigma\) be the based sphere class. Attach a
+single \(5\)-cell along
+\[
+             \sigma-2t\sigma+2ta\sigma\in\pi_4(W\vee S^4),
+\]
+using the fundamental group action. Concretely, pinch the attaching
+sphere into three spheres, transport their base points along the
+indicated loops and use degrees \(1,-2,2\). In the resulting complex
+\(Y\), a lift of this cell has cellular boundary with precisely these
+coefficients on the lifted spheres. There are no \(3\)-cells.
+Thus for \(F=G/L\) the cover \(Y_L\) has in degrees \(5,4,3\) the
+complex
+\[
+                \Z F\xrightarrow{\,\cdot A_F\,}\Z F\longrightarrow 0.
+\]
+It follows that \(H_4(Y_L;\Z)\) is finite of order \(|\det A_F|\).
+
+Take a finite simplicial model of \(Y\) of dimension at most \(5\).
+One obtains it inductively by simplicial approximation of each
+attaching map and use of its mapping cylinder and cone. Embed the
+model linearly in \(\R^{13}\) by general position, and take a compact
+PL regular neighborhood \(V\). It retracts onto the model. Thickening
+simplices in increasing dimension gives handles of index at most
+\(5\), one thickened \(j\)-simplex having core dimension \(j\).
+See Rourke and Sanderson \cite[Chapters~3, 5 and 6]{RS} for regular
+neighborhoods, general position and PL handles.
+
+Put \(M=\partial V\). The dual handle decomposition of \((V,M)\)
+has indices at least \(13-5=8\). Thus \(M\) is connected and
+\(M\hookrightarrow V\) induces an isomorphism on fundamental groups.
+These relative handles lift to every finite cover, so the relative
+homology in degrees \(4,5\) vanishes there. We obtain
+\[
+            H_4(M_L;\Z)\simeq H_4(V_L;\Z)\simeq H_4(Y_L;\Z).
+\]
+The boundary is closed and inherits an orientation from \(V\).
+Theorem~\ref{thm:A} now proves the result with the same chain as
+in Corollary~\ref{cor:action}.
+\end{proof}
+
+Kammeyer \cite[Theorem~6]{Kam} gives a free cocompact CW example for
+\(L^2\)-torsion approximation. Ferudun \cite[Theorem~2]{Fer} realizes
+an alternating homological torsion limit on a finite three-dimensional
+complex. Corollary~\ref{cor:manifold} concerns a single degree on a
+fixed closed PL manifold. We make no claim that its universal cover
+is contractible and do not compute alternating torsion. The construction
+does not refute Bergeron and Venkatesh's Conjecture~1.3
+\cite[\S1.2]{BV}, which concerns congruence towers of cocompact
+arithmetic lattices with arithmetic coefficient modules.
+
+\section{The defect in finite Heisenberg quotients}\label{sec:defect}
+
+Let
+\[
+ H=\langle t,y,z\mid tyt^{-1}=yz,\ z\text{ central}\rangle,\qquad
+ D=Q(y)-tP(y),
+\]
+where \(P,Q\in\Z[Y^{\pm1}]\) are nonzero. For a Laurent polynomial
+\(P\) let \(m(P)=\int_\T\log|P(u)|\dd u\), with normalized Haar
+measure. Suppose
+\[
+                    a=m(P)>b=m(Q).
+\]
+Multiplication on the left by \(-t^{-1}\) and reversal of the
+shift handle the opposite strict inequality, with the roles of the
+polynomials interchanged.
+
+In a finite quotient \(F\) keep the same letters for the generators.
+Define
+\begin{equation}\label{eq:parameters}
+ \begin{aligned}
+ B_F&=\langle y,z\rangle,& n&=\ord(z),&
+ r&=\ord(y\bmod\langle z\rangle),\\
+ y^r&=z^s,& k&=[F:B_F],& t^k&\in B_F.
+ \end{aligned}
+\end{equation}
+Here \(s\) is taken modulo \(n\). Commuting \(y^r\) with \(t\)
+and \(t^k\) with \(y\) gives \(n\mid r\) and \(n\mid k\).
+For a uniform character of \(B_F\) write \(\eta=\chi(y)\),
+\(\zeta=\chi(z)\). The \(nr=|B_F|\) possibilities are precisely
+\[
+              \zeta^n=1,\qquad \eta^r=\zeta^s .
+\]
+Put \(d=\ord(\zeta)\) and \(w=\eta^d\). A \emph{\(P\)-hit} means
+that \(P\) vanishes somewhere on the orbit
+\(\{\eta\zeta^i:0\le i<d\}=\{u:u^d=w\}\). Denote the probability
+by \(h_P\), and the probability of both a \(P\)-hit and a \(Q\)-hit
+on the same orbit by \(h_{PQ}\). The two zeros may be distinct.
+Write \(\tau\) for the divisor count and \(\varphi\) for Euler's
+totient.
+
+\begin{mainthm}\label{thm:D}
+The operator \(D\) on \(\ell^2(H)\) is injective with
+\(m_H(D)=a\). For every finite quotient \(F\) of \(H\),
+\begin{equation}\label{eq:defect}
+   m_F^+(D)=a-(a-b)h_P+
+    O_{P,Q}\left(\frac{\tau(n)\log(2n)}{n}+h_{PQ}\right).
+\end{equation}
+The constant is independent of the orders \(r,k\), the relation
+\(y^r=z^s\) and the element \(t^k\in B_F\). If \(P\) has \(v_P\)
+distinct roots of unity as zeros, then
+\begin{equation}\label{eq:hits}
+              h_P\le \frac{v_P}{nr}\sum_{d\mid n}d\varphi(d).
+\end{equation}
+In particular \(m_F^+(D)\to m_H(D)\) in the net of all finite
+quotients ordered by refinement.
+\end{mainthm}
+
+The simultaneous-hit error can have order one along residual chains.
+It vanishes if either polynomial has no root of unity as a zero.
+The strict inequality of measures and integrality will both be used
+in the logarithmic estimates.
+
+\subsection{The infinite value by rectangular sections}
+Deninger \cite[Theorem~11(a)]{Den} gives the Heisenberg formula for
+a constant layer, and Lind and Schmidt \cite[\S8]{LS} discuss
+linear layers, including the expansive case in their Theorem~8.9.
+We give a direct argument allowing zeros of \(Q\), so that no
+boundedness of \(P/Q\) is required.
+
+Fourier transform on \(\langle y,z\rangle\simeq\Z^2\) gives
+\eqref{eq:bidiag} with \(P_i=P(\eta\zeta^{-i})\) and
+\(Q_i=Q(\eta\zeta^{-i})\) for independent Haar \(\eta,\zeta\).
+Take \(N\) inputs and all \(N+1\) output sites. Let \(B_N\) be
+the input Gram matrix, hence the principal compression of the
+infinite fiber Gram operator \(B\). By Cauchy--Binet, deleting in
+turn each of the \(N+1\) output rows,
+\begin{equation}\label{eq:gram}
+       \det B_N=\sum_{j=0}^N
+        \left|\prod_{i<j}Q_i\prod_{j\le i<N}P_i\right|^2 ,
+\end{equation}
+where indices start at \(0\). Each minor has just the displayed
+matching. All factors are nonzero almost surely.
+
+Let \(S_j=\sum_{i<j}(\log|Q_i|-\log|P_i|)\).
+The increments have mean \(b-a<0\) and finite second moment since
+a polynomial has only logarithmic singularities in its log modulus.
+They are pairwise independent. Indeed for \(i\ne j\) the map
+\((\eta,\zeta)\mapsto(\eta\zeta^{-i},\eta\zeta^{-j})\) is a surjective
+torus endomorphism and preserves Haar measure. Thus
+\[
+                  \E\max_{0\le j\le N} S_j=o(N).
+\]
+To see this, center the increments and pad to the next power of two
+\(L\) with zeros. Each prefix is a sum over at most one dyadic
+interval of each length. For a fixed length the maximum absolute
+interval sum over the dyadic partition has expectation at most the
+square root of the sum of the expected squares, hence \(O(\sqrt N)\)
+by orthogonality. Summing over the \(1+\log_2 L\) lengths suffices
+because the drift is negative and \(S_0=0\). Factoring out
+\(\prod_i |P_i|^2\) in \eqref{eq:gram} now gives
+\begin{equation}\label{eq:rect}
+  a\le \frac{\E\log\det B_N}{2N}
+     \le a+\frac{\E\max_j S_j}{N}+\frac{\log(N+1)}{2N}
+     \longrightarrow a .
+\end{equation}
+
+For precision, let \(I=\int\log r\dd\mu_D(r)\), initially allowing
+\(-\infty\) and including zero. Weak convergence with the logarithm
+clipped from below gives \(a\le I\) by \eqref{eq:rect}. In particular
+\(D\) is injective. For the other inequality, if \(\Pi_N\) is the
+input projection and \(h>0\), then on its range
+\[
+        \log(B_N+h)\ \ge\
+              \Pi_N\log(B+h)\Pi_N .
+\]
+Indeed compression of \((B+h+v)^{-1}\) dominates
+\((B_N+h+v)^{-1}\) by the Schur complement. Integrate the resolvent
+formula for \(\log\) over \(v\ge0\). Taking normalized traces and
+expectations, the right side has mean
+\(\int\log(r^2+h)\dd\mu_D(r)\) by stationarity. Let \(h\downarrow0\)
+by monotone convergence from above. This gives
+\(2I\le N^{-1}\E\log\det B_N\), hence \(I=a\).
+This use of positive compression is related to the amenable
+compression formula of Li and Thom \cite[Theorem~1.4]{LT}.
+
+\subsection{The finite blocks}
+Write the group elements as \(t^i b'\) with \(b'\in B_F\) and
+\(0\le i<k\). Fourier transform on the right in \(b'\) gives one
+block per character, with a factor \(\xi=\chi(t^k)\) when the
+shift returns from \(k-1\) to \(0\). No cyclic complement is
+required. Put
+\[
+      P_d(w)=\prod_{u^d=w}P(u),\qquad Q_d(w)=\prod_{u^d=w}Q(u).
+\]
+Expansion by the two cyclic matchings, or direct subtraction for
+\(k=1\), gives the determinant
+\begin{equation}\label{eq:seam}
+                \Delta_\chi=Q_d(w)^{k/d}-\xi P_d(w)^{k/d}.
+\end{equation}
+The normalized logarithm is the average over characters of the
+block logarithm divided by \(k\), using positive singular values on
+singular blocks. Given \(\zeta\), \(w\) is uniform on the grid
+\begin{equation}\label{eq:grid}
+            w^M=\zeta^s,\qquad M=r/d ,
+\end{equation}
+since each point has \(d\) preimages. Every such \(w\) has order
+dividing \(dM\). Each torsion zero of \(P\) gives at most one
+grid point with a \(P\)-hit. The conditional probability is at most
+\(v_P/M\). Averaging with weights \(\varphi(d)/n\) proves
+\eqref{eq:hits}.
+
+In modulus estimates on the circle one may remove a Laurent
+monomial from each polynomial. For the resulting
+\(P(Y)=c\prod_j(Y-\alpha_j)\) we have, up to sign,
+\[
+        P_d(w)=c^d\prod_j(w-\alpha_j^d),\qquad
+        m(P_d)=ad,\qquad \max_{|w|=1}|P_d(w)|\le C_P e^{ad}.
+\]
+The first equality follows by taking the resultant with \(Y^d-w\).
+In particular \(P_d\) has integral coefficients and bounded degree
+in \(w\). The estimates follow from Jensen's formula and
+\(|w-\alpha_j^d|\le2\max(1,|\alpha_j|)^d\). The analogous statements
+hold for \(Q\). Removing monomials changes only unit phases in
+\eqref{eq:seam}.
+
+\subsection{Two bounds for small determinants}
+We first record the form of the linear forms estimate we need.
+Write \(h(\beta)\) for the absolute logarithmic Weil height, the
+logarithmic Mahler measure of the primitive minimal polynomial divided
+by its degree.
+
+\begin{lemma}\label{lem:separation}
+For nonzero algebraic \(\beta\) of degree at most \(D_0\), integers
+\(j,l\ge1\), and \(\omega^l=1\) with \(\beta^j\ne\omega\), one has
+\[
+ \log\frac{|\beta^j-\omega|}{\max(1,|\beta|)^j}
+          \ge -C_{D_0}(1+h(\beta))\log(2jl).
+\]
+\end{lemma}
+
+\begin{proof}
+Inverting \(\beta,\omega\) together if necessary reduces to
+\(|\beta|\le1\), preserving the height and the normalized distance.
+If \(\beta^{jl}=1\), use the spacing of distinct \(l\)-th roots
+of unity. Otherwise
+\[
+               0<|\beta^{jl}-1|\le l|\beta^j-\omega|.
+\]
+It suffices to consider the case when the left side is below \(1/2\).
+Then the principal logarithm of \(\beta^{jl}\) is nonzero and equals
+\(\Lambda=jl\log\beta-2v\log(-1)\) for \(|v|\le jl+1\), with
+\(|\Lambda|\le2|\beta^{jl}-1|\). Matveev's estimate
+\cite{Mat}, in the form of \cite[Theorem~1]{Ev}, gives
+\(\log|\Lambda|\ge-C_{D_0}(1+h(\beta))\log(2jl)\).
+Indeed the field is \(\Q(\beta)\), the logarithm of \(-1\) has
+bounded size, and \(|\log\beta|\le D_0 h(\beta)+\pi\) by the
+height bounds for \(\beta,\beta^{-1}\). Omit the second term if
+\(v=0\). Absorbing \(\log(2l)\) proves the assertion. In particular
+the degree of the field of \(\omega\) never enters the constant.
+\end{proof}
+
+The second bound applies even to singular blocks. Let \(\mathcal B\)
+be a set of characters stable under the Galois group of a cyclotomic
+field containing their values. The projection onto the corresponding
+blocks is rational, since it is a sum of character projections for
+right translations by \(B_F\). It commutes with left convolution and
+its adjoint. Its image meets the standard integer lattice in a full
+lattice stable under the integral Gram matrix \(D_F^*D_F\).
+On this image the product of the nonzero eigenvalues is a positive
+integer, by the first nonzero coefficient of the characteristic
+polynomial. Taking half the log and using the operator norm bound
+gives
+\begin{equation}\label{eq:lattice}
+ 0\le \text{contribution of \(\mathcal B\) to \(m_F^+(D)\)}
+    \le \frac{|\mathcal B|}{nr}\log(\norm{P}_1+\norm{Q}_1).
+\end{equation}
+Here the norms are coefficient sums in absolute value. Compare the
+integral lattice argument of Ferudun \cite[Lemma~4]{Fer}. This
+lower bound applies to the whole invariant collection.
+
+Fix a sufficiently large cutoff \(d_0\) depending only on \(P,Q\).
+The characters with \(d\le d_0\) have mass \(O_{d_0}(1/n)\).
+Discard them, then discard the simultaneous hits at the remaining
+orders. Both sets are Galois stable by integrality. By
+\eqref{eq:lattice}, their total cost, including the proposed bounded
+main term \(a-(a-b)\mathbf 1_{\{P\text{-hit}\}}\), is
+\(O_{P,Q}(1/n+h_{PQ})\). All estimates below concern \(d>d_0\).
+
+\subsection{Small grids}
+Suppose \(M\le d^2\). Away from \(P\)-hits we have
+\begin{equation}\label{eq:small}
+                \log|P_d(w)|=ad+O_P(\log(2d)).
+\end{equation}
+For each unit-circle root \(\alpha_j\) apply
+Lemma~\ref{lem:separation} to \(\alpha_j^d\) versus \(w\), with
+\(j\) in that lemma equal to \(d\) and \(l=dM\). For the fixed roots
+off the circle, the normalized distances are bounded above and
+below for large \(d\). This proves \eqref{eq:small}, and the same
+argument works for \(Q_d\) off its zeros. If \(P_d(w)\ne0\), the
+ratio \(|Q_d(w)|/|P_d(w)|\) is at most
+\(\exp(-(a-b)d+O_{P,Q}(\log(2d)))<1/2\).
+Thus in \eqref{eq:seam} the \(P_d\)-term dominates uniformly for
+all \(k/d\ge1\) and all phases. A sole \(P\)-hit leaves just the
+\(Q_d\)-term. On every retained block,
+\begin{equation}\label{eq:smallanswer}
+ \frac{\log|\Delta_\chi|}{k}
+       =a-(a-b)\mathbf 1_{\{P\text{-hit}\}}
+                   +O_{P,Q}\left(\frac{\log(2d)}d\right).
+\end{equation}
+
+\subsection{Large grids and logarithms off the exceptional orbits}
+When \(M>d^2\), the factor \(\log(2d^2M)\) from a pointwise
+estimate can be arbitrarily large. We estimate the log on the grid
+as a whole. After clearing monomials as above put
+\[
+ H_d(w)=w^{D_*}\big(P_d(w)P_d(w^{-1})-Q_d(w)Q_d(w^{-1})\big)
+\]
+with a fixed exponent \(D_*\) large enough to clear negative powers.
+This is an integer polynomial of bounded degree. On the circle
+\[
+ |H_d(w)|=\big||P_d(w)|^2-|Q_d(w)|^2\big|.
+\]
+Its coefficients are \(\exp(O_{P,Q}(d))\) in size by the circle
+upper bounds. Evaluating at a maximum of \(|P_d|\), which is at
+least \(e^{ad}\), gives \(\norm{H_d}_\infty\ge e^{2ad}/2\)
+for large \(d\). The elementary bound
+\(\norm{H_d}_\infty\le2^{\deg H_d}\exp(m(H_d))\) yields
+\begin{equation}\label{eq:Hheight}
+                2ad-O_{P,Q}(1)\le m(H_d)\le 2ad+O_{P,Q}(1).
+\end{equation}
+Every root of \(H_d\) has bounded degree and height \(O_{P,Q}(d)\),
+by Gauss's lemma and the nonnegative measure of each nonzero
+integral factor. Every torsion root has bounded order since its
+cyclotomic degree is bounded. For points of such orders the proof of
+\eqref{eq:small} applies with that order as \(l\), regardless of
+\(M\). Thus equality of the two nonzero moduli is impossible for
+large \(d\). The grid zeros of \(H_d\) are exactly the simultaneous
+hits.
+
+Let \(U\) be the grid \eqref{eq:grid} with these zeros removed.
+With the \emph{full} grid size in the denominator, we claim
+\begin{equation}\label{eq:gridlog}
+  \frac1M\sum_{w\in U}\log|H_d(w)|
+    \ge m(H_d)-O_{P,Q}\left(\frac{d\log(2Md)}{M}\right).
+\end{equation}
+Factor \(H_d\) over \(\C\) and write each log distance as
+\(\log\max(1,|\beta|)\) plus the log of the normalized distance
+to the root \(\beta\). For a nonzero root off the grid the full
+product of normalized distances is
+\[
+          \frac{|\beta^M-\zeta^s|}{\max(1,|\beta|)^M}.
+\]
+Its logarithm is at least \(-O_{P,Q}(d\log(2Md))\) by
+Lemma~\ref{lem:separation}, with \(j=M,l=d\).
+A zero root contributes normalized product \(1\).
+For a root on the grid, excluding its own point gives product \(M\)
+by differentiation of \(w^M-\zeta^s\). Each further deletion reduces
+the sum of log distances by at most \(\log 2\), since the normalized
+distances are at most \(2\). There are boundedly many deletions
+and factors, including multiplicity. The deleted copies of \(m(H_d)\)
+cost \(O_{P,Q}(d)\) in total by \eqref{eq:Hheight}. This proves
+\eqref{eq:gridlog}.
+
+Write \(V_w=\max(|P_d(w)|,|Q_d(w)|)\). On \(U\), for every
+character over \(w\), the reverse triangle inequality gives
+\[
+   \left(\frac{|H_d(w)|}{2V_w}\right)^{k/d}
+     \le \big||P_d(w)|-|Q_d(w)|\big|^{k/d}
+     \le |\Delta_\chi|\le 2 V_w^{k/d}.
+\]
+The middle bound uses \((x+y)^j-y^j\ge x^j\) for \(x,y\ge0\)
+and integral \(j\ge1\). These bounds are uniform in the individual
+phases \(\xi\), which can vary above a single grid point.
+For the conditional mean over the retained characters, still divided
+by the total number at this \(\zeta\), the normalized log is at least
+\[
+ \frac1d\left(m(H_d)-O_{P,Q}\left(\frac{d\log(2Md)}{M}\right)
+                                 -ad-O_{P,Q}(1)\right),
+\]
+using \(\log V_w\le ad+O_{P,Q}(1)\). Its upper bound is
+\(a+O_{P,Q}(1/d)\). By \eqref{eq:Hheight} this mean is therefore
+\(a+O_{P,Q}(1/d+\log(2Md)/M)\). The entire \(P\)-hit probability
+is \(O_P(1/M)\) conditionally, so the same estimate holds for the
+difference from the retained main term in \eqref{eq:smallanswer}.
+For \(M>d^2\) this error is \(O_{P,Q}(\log(2d)/d)\).
+
+Averaging the two grid estimates over \(\zeta\) costs at most a
+constant times
+\[
+       \frac1n\sum_{d\mid n}\varphi(d)\frac{\log(2d)}d
+                       \le\frac{\tau(n)\log(2n)}n .
+\]
+Restoring the discarded characters by \eqref{eq:lattice} proves
+\eqref{eq:defect}.
+
+\begin{corollary}[Logarithms on the complementary orbits]\label{cor:log}
+Let \(L_\chi\) be \(1/k\) times the log product of positive singular
+values in the block for \(\chi\). Let \(\mathcal U\) be the event
+that \(P_d(w)\ne0\). Then
+\[
+ \E_\chi\big[\mathbf 1_{\mathcal U}|L_\chi-a|\big]
+                \ll_{P,Q}\frac{\tau(n)\log(2n)}n .
+\]
+In particular these orbits contribute
+\(a(1-h_P)+O_{P,Q}(\tau(n)\log(2n)/n)\) to \(m_F^+(D)\).
+\end{corollary}
+
+\begin{proof}
+On retained blocks put
+\(e_\chi=L_\chi-a+(a-b)\mathbf 1_{\{P_d(w)=0\}}\).
+The preceding grid estimates bound the absolute value of the
+conditional mean of this error, with discarded entries counted as
+zero, by \(O_{P,Q}(\log(2d)/d)\). Its positive part is bounded
+pointwise by \(O_{P,Q}(1/d)\) by \eqref{eq:seam} and the circle
+upper bounds, using just \(Q_d\) on a sole \(P\)-hit.
+Now \(|e_\chi|=2(e_\chi)_+-e_\chi\), giving the same mean bound
+for the absolute error. Restrict to \(\mathcal U\) and average
+over the large orders as before. At small orders the intersection
+with \(\mathcal U\) is Galois stable. The individual \(L_\chi\)
+are bounded above by the log norm bound, and their sum on this
+intersection is nonnegative by \eqref{eq:lattice}. Their absolute
+sum is therefore at most twice the upper bound times the number
+of terms, costing \(O_{P,Q}(1/n)\) in the full mean.
+\end{proof}
+
+\section{Cofinal convergence and residual Heisenberg chains}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:D}]
+Define
+\begin{equation}\label{eq:L}
+ L(n)=\frac{1}{n^2}\sum_{d\mid n}d\varphi(d)
+      =\prod_{p^j\parallel n}\frac{p+p^{-2j}}{p+1}.
+\end{equation}
+The product follows by multiplicativity and summing the prime-power
+geometric series. In the directed net of all finite quotients, \(n\)
+is eventually divisible by every given positive integer \(q\), since
+the image of \(z\) has order \(q\) in the reduction modulo \(q\).
+Each factor in \eqref{eq:L} decreases with \(j\) and is at most
+\(1-1/p+1/p^2\). By divergence of the sum of reciprocals of the
+primes the product tends to zero. Since \(n\mid r\),
+\[
+             h_{PQ}\le h_P\le v_P(n/r)L(n)\longrightarrow0 .
+\]
+Also \(n\to\infty\) and \(\tau(n)\le2\sqrt n\).
+Equation~\eqref{eq:defect} gives the claimed convergence.
+\end{proof}
+
+\subsection{The three-term example}
+Take \(P=c(1-Y)\), \(Q=1\) with integer \(c\ge2\), and write
+\(D_c=1-ct(1-y)\). This includes Kammeyer's element for \(c=2\)
+under \(t=x_0,\ y=x_0^{-1}x_1\). Reduction modulo a prime dividing
+\(c\) proves nonsingularity in every finite quotient. Put
+\[
+                  g=\gcd(n,s),\qquad h=\ord_F(y)=rn/g.
+\]
+The latter identity follows since \(y^r=z^s\) has order \(n/g\)
+and \(r\) is the order modulo \(\langle z\rangle\).
+A hit means \(w=1\). The grid contains \(1\) precisely when
+\(d\mid s\), in which case the conditional hit probability is \(d/r\).
+Thus
+\[
+    h_P=\frac1{nr}\sum_{d\mid g}d\varphi(d)
+        =\frac{L(g)}{h/g}.
+\]
+The logarithm on every hit block is zero, and
+Corollary~\ref{cor:log} gives the formula
+\begin{equation}\label{eq:twist}
+ m_F(D_c)=\log c\left(1-\frac{L(g)}{h/g}\right)
+       +O_c\left(\frac{\tau(n)\log(2n)}n\right).
+\end{equation}
+For example, when \(n=r=3\), the choices \(s=0,1\) yield hit
+fractions \(7/9,1/9\), respectively. The central order alone does
+not determine the loss.
+
+On a descending residual chain, \(n\to\infty\) since \(z\) has
+infinite order. For a refinement, decorate the new parameters with
+primes. The induced surjections on the central subgroups and on the
+base modulo these subgroups give \(n\mid n'\) and \(r\mid r'\).
+Taking the image of \(y^{r'}=z^{s'}\) shows that
+\(s'\equiv(r'/r)s\bmod n\). Hence \(g\mid g'\), so \(L(g)\)
+decreases weakly to some \(B\). Since \(g\mid n\mid r\), \(h/g\)
+is a positive integer. By \eqref{eq:twist} the cluster set of
+\(m_F(D_c)/\log c\) consists exactly of
+\[
+        1-B/j\quad\text{for each integer \(j\) recurring
+                         infinitely often as \(h/g\),}
+\]
+together with \(1\) if \(h/g\) is unbounded. Indeed every sequence
+of positive integers has a constant subsequence or a subsequence
+tending to infinity. In particular the cluster set is at most
+countable on any residual chain and is \(\{1\}\) on cofinal chains.
+
+\subsection{Principal levels and prior work}
+At odd principal levels \(q=p^i\) we have \(n=r=k=q,\ s=0\).
+The change of generators above preserves these parameters, since
+in the class-two power formula the central correction has exponent
+divisible by \(q\) when \(q\) is odd. Equation~\eqref{eq:L} gives
+\(L(q)\to p/(p+1)\), hence
+\begin{equation}\label{eq:principal}
+             \exp m_{H_3(\Z/q)}(D_c)\longrightarrow c^{1/(p+1)} .
+\end{equation}
+Boschheidgen's 2022 preprint \cite[Theorems~1.2 and 4.2]{Bos}
+computes the limiting algebraic zero-eigenvalue proportion
+\(p/(p+1)\) for \(x_0-x_1\). In each block this weighted shift is
+nilpotent on a hit and invertible otherwise. This explains the hit
+mass. The singular zero mass of \(1-2(x_0-x_1)\) itself is always
+zero, and the logarithm on the complementary orbits requires a
+separate estimate.
+
+Ferudun \cite[Theorem~1]{Fer} gives the exact limit \(2^{1/(p+1)}\)
+in an unrefereed manuscript. Guo et al.\ \cite[Appendix~J.5]{Epoch}
+report the general multiplier formula \eqref{eq:principal} with
+finite representation calculations and an analytic outline. Their
+discussion distinguishes the mechanized finite calculation from the
+estimates required for the limit. Immediately before Appendix~J.5.1
+they also mention follow-up work on classifying chains, constructing
+nonconvergent examples and recovering convergence under cofinality.
+We claim no priority for these phenomena. The estimate proved here
+specifies the dependence on the relations in \emph{arbitrary} finite
+quotients for two integral Laurent layers of unequal measure, including
+the error from simultaneous hits.
+
+For a concrete residual chain with two limits, let \(n_i=k_i=p^i\)
+and alternate \(r_i=n_i\) and \(r_i=pn_i\), with \(s_i=0\).
+Take \((C_{r_i}\times C_{n_i})\rtimes C_{n_i}\) with the indicated
+shear \(y\mapsto yz\), \(z\mapsto z\). It is well defined since
+\(n_i\mid r_i\), and the shear raised to \(n_i\) is trivial.
+The coordinate orders divide the next ones and tend to infinity.
+Reduction maps therefore give nested kernels with trivial intersection
+by the normal form \(y^u z^v t^w\). The limits in units of \(\log c\)
+are \(1/(p+1)\) and \(p/(p+1)\). No quotient in this tower refines
+a nontrivial congruence quotient at another prime.
+
+\begin{remark}
+The resemblance between \(D_2\) and \(A\) can be made algebraic.
+The wreath subgroup of \(G\) maps onto \(H\) by \(a_j\mapsto yz^j\)
+and \(t\mapsto t\), sending \(A\) to \(D_2\). Every pullback of
+a Heisenberg kernel contains \(a_0a_1^{-2}a_2\ne1\).
+Moreover the image of the base under an extension to \(G\) would
+have to commute with \(y\), hence lie in \(\langle y,z\rangle\)
+by the Heisenberg normal form. It would equal that subgroup. There
+the sum of the identity and the shear has determinant \(4\), whereas
+conjugation by \(s\) must act by this sum and be invertible.
+Thus this quotient of the wreath subgroup cannot yield the
+refinements in Theorem~\ref{thm:A}.
+\end{remark}
+
+\subsection*{Exact finite checks}
+The accompanying \texttt{verify\_certificates.py} checks, among other
+identities, the offset inverses, \eqref{eq:gram}, the counts in
+\eqref{eq:count}, and the determinants in Example~\ref{ex:48}.
+It compares cyclotomic products with signed return counts via Newton's
+identities, tests the negative block logarithm in Section~\ref{sec:refine},
+and includes nontrivial relations \(y^r=z^s\) and \(t^k\in B_F\).
+For the singular reduction of \((1-2t)(1-y)\) modulo the level \(2\)
+Heisenberg subgroup, the product of the positive squared singular
+values is \(57600\). These finite checks illustrate the formulas.
+The limiting statements and the choice of chains are proved above.
+
+\subsection*{Use of generative AI}
+The author used generative AI tools for mathematical exploration,
+checking of proofs, editing of the manuscript, and preparation of the
+companion verification code. The author takes responsibility for
+the content of this paper.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BV}
+N. Bergeron and A. Venkatesh,
+\emph{The asymptotic growth of torsion homology for arithmetic groups},
+\arxiv{1004.1083v1} (2010).
+
+\bibitem{Bos}
+J. Boschheidgen,
+\emph{On limit eigenvalue distributions associated to residual chains
+of groups}, \arxiv{2210.15240v3} (2022, revised 2023).
+
+\bibitem{Bowen}
+L. Bowen,
+\emph{Entropy for expansive algebraic actions of residually finite groups},
+\arxiv{0909.4770v1} (2009).
+
+\bibitem{Chen}
+Sihan Chen,
+\href{https://hexagonmath.org/pdf/2611.01382v1}{\emph{Vanishing
+Lehmer gaps in torsion-free groups}}, Hexagon 2611.01382v1 (2026).
+
+\bibitem{DMS}
+J. De Moor, C. Sadel and H. Schulz-Baldes,
+\emph{Footprint of a topological phase transition on the density of
+states}, \arxiv{2303.09816v2} (2023).
+
+\bibitem{Den}
+C. Deninger,
+\emph{Determinants on von Neumann algebras, Mahler measures and
+Ljapunov exponents}, \arxiv{0712.0667v2} (2007, revised 2009).
+
+\bibitem{DS}
+C. Deninger and K. Schmidt,
+\emph{Expansive algebraic actions of discrete residually finite amenable
+groups and their entropy}, \arxiv{math/0605723v2} (2006).
+
+\bibitem{DSB}
+F. Dorsch and H. Schulz-Baldes,
+\emph{Pseudo-gaps for random hopping models},
+\arxiv{1907.11492v2} (2019, revised 2020).
+
+\bibitem{ES}
+G. Elek and E. Szab\'o,
+\emph{Hyperlinearity, essentially free actions and \(L^2\)-invariants.
+The sofic property}, \arxiv{math/0408400v2} (2004, revised 2014).
+
+\bibitem{Ev}
+J.-H. Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/linearforms.pdf}{\emph{Linear
+forms in logarithms I: complex and \(p\)-adic}},
+lecture notes, May 4, 2007.
+
+\bibitem{Fer}
+A. Ferudun,
+\href{https://eulersolve.org/papers/aim-geometric-group-theory-0134/}{\emph{Exact
+Heisenberg determinant limits and tower-dependent homological torsion}},
+EulerSolve Research Papers, unrefereed preprint, October 2, 2026.
+\DOI{10.5281/zenodo.23103819}.
+
+\bibitem{GrIrr}
+{\L}. Grabowski,
+\emph{Irrational \(l^2\)-invariants arising from the lamplighter group},
+\arxiv{1009.0229v4} (2010, revised 2015).
+
+\bibitem{Gr}
+{\L}. Grabowski,
+\emph{Group ring elements with large spectral density},
+\arxiv{1409.3212v3} (2014, revised 2015).
+
+\bibitem{Epoch}
+B. Guo, A. Mo, R. Li, X. Deng, Y. Li, Y. Fei and G. Su,
+\emph{EPOCH: Reliable discovery through evidence-governed search},
+\arxiv{2610.06986v2} (2026), Appendix~J.5.
+
+\bibitem{Hayes}
+B. Hayes,
+\emph{Fuglede--Kadison determinants and sofic entropy},
+\arxiv{1402.1135v6} (2014, revised 2016).
+
+\bibitem{Kam}
+H. Kammeyer,
+\emph{A counterexample to the determinant approximation conjecture},
+\arxiv{2609.15567v1} (2026).
+
+\bibitem{KR}
+M. Kassabov and T. R. Riley,
+\emph{The Dehn function of Baumslag's metabelian group},
+\arxiv{1008.1966v2} (2010, revised 2011).
+
+\bibitem{KKL}
+D. Kirstein, C. Kremer and W. L\"uck,
+\emph{Some problems and conjectures about \(L^2\)-invariants},
+\arxiv{2311.17830v1} (2023).
+
+\bibitem{KV}
+M. Kotowski and B. Vir\'ag,
+\emph{Dyson's spike for random Schr\"odinger operators and
+Novikov--Shubin invariants of groups}, \arxiv{1602.06626v1} (2016).
+
+\bibitem{LT}
+H. Li and A. Thom,
+\emph{Entropy, determinants, and \(L^2\)-torsion},
+\arxiv{1202.1213v2} (2012, revised 2013).
+
+\bibitem{LS}
+D. Lind and K. Schmidt,
+\emph{A survey of algebraic actions of the discrete Heisenberg group},
+\arxiv{1502.06243v1} (2015).
+
+\bibitem{LuckBook}
+W. L\"uck,
+\emph{\(L^2\)-Invariants: Theory and Applications to Geometry and
+\(K\)-Theory}, Springer, Berlin, 2002.
+\DOI{10.1007/978-3-662-04687-6}.
+
+\bibitem{LuckSurvey}
+W. L\"uck,
+\emph{Survey on \(L^2\)-invariants and \(3\)-manifolds},
+\arxiv{2102.04549v2} (2021).
+
+\bibitem{Mat}
+E. M. Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form
+in the logarithms of algebraic numbers. II},
+Izv. Math. \textbf{64} (2000), 1217--1269.
+\DOI{10.1070/im2000v064n06ABEH000314}.
+
+\bibitem{RS}
+C. P. Rourke and B. J. Sanderson,
+\emph{Introduction to Piecewise-Linear Topology},
+Springer Study Edition, Springer, Berlin, 1982.
+\DOI{10.1007/978-3-642-81735-9}.
+
+\end{thebibliography}
+\end{document}
